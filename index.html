@@ -3,33 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JCR Marketplace - Rio | Sua Empresa no Topo por R$ 19,90</title>
+<title>JCR Serviços Digitais - Banca de Oportunidades | Ache o Profissional Perto de Você</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial;background:#0f172a;color:white;text-align:center}
-header{background:#f59e0b;color:#000;padding:20px 10px}
-header h1{font-size:26px}
-header p{font-weight:bold;margin-top:5px}
-.slogan{background:#1e293b;padding:15px;font-size:18px;line-height:1.4}
+header{background:#f59e0b;color:#000;padding:22px 10px}
+header h1{font-size:28px}
+header p{font-weight:bold;margin-top:6px;font-size:15px}
+.slogan{background:#1e293b;padding:16px;font-size:18px;line-height:1.5}
 .slogan b{color:#f59e0b}
-.preco-destaque{background:#22c55e;color:white;padding:12px;font-size:20px;font-weight:bold}
+.preco-destaque{background:#22c55e;color:white;padding:12px;font-size:18px;font-weight:bold}
+.busca-box{background:white;color:#111;padding:18px;margin:15px;border-radius:20px;text-align:left}
+.busca-box h2{font-size:20px;text-align:center;margin-bottom:10px}
+.busca-box input,.busca-box select{width:100%;padding:14px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;font-size:16px}
+.btn-busca{background:#f59e0b;color:#000;padding:15px;border:none;width:100%;border-radius:12px;font-weight:bold;font-size:18px;cursor:pointer}
+.btn-local{background:#0ea5e9;color:white;padding:12px;border:none;width:100%;border-radius:12px;font-weight:bold;margin-top:8px;cursor:pointer}
+#map{height:320px;width:calc(100% - 30px);margin:0 15px;border-radius:20px;border:3px solid #f59e0b;z-index:1}
+.map-legenda{font-size:13px;color:#cbd5e1;padding:8px}
 .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:15px}
-.cat{background:#1e293b;padding:12px;border-radius:15px;width:115px;cursor:pointer;border:2px solid #f59e0b}
+.cat{background:#1e293b;padding:12px;border-radius:15px;width:110px;cursor:pointer;border:2px solid #334155}
+.cat.ativo{border-color:#f59e0b;background:#f59e0b;color:#000}
 .cat span{font-size:28px}
 .grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:10px}
-.card{background:white;color:#111;border-radius:15px;width:300px;overflow:hidden;text-align:left}
+.card{background:white;color:#111;border-radius:15px;width:320px;overflow:hidden;text-align:left}
 .card img{width:100%;height:160px;object-fit:cover}
 .card div{padding:12px}
-.card h3{margin:0}
-.card p{color:#555;font-size:14px;margin:6px 0}
 .bairro{background:#fef3c7;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.distancia{background:#dcfce7;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;color:#166534;margin-left:5px}
 .btn{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
-.btn-pago{display:block;background:#009ee3;color:white;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;margin:15px}
-.agentes{background:#1e293b;padding:15px;margin:15px;border-radius:15px}
-.agentes p{font-size:14px;color:#cbd5e1}
+.btn-pago{display:block;background:#009ee3;color:white;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;margin:15px;text-align:center}
 .anunciar{background:#f59e0b;color:#000;padding:20px;margin:15px;border-radius:20px}
-.anunciar h2{font-size:22px}
-.btn-ficha{background:#f59e0b;color:#000;padding:18px;border:none;width:calc(100% - 30px);margin:15px;border-radius:15px;font-weight:bold;font-size:18px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+.btn-ficha{background:#f59e0b;color:#000;padding:18px;border:none;width:calc(100% - 30px);margin:15px;border-radius:15px;font-weight:bold;font-size:18px;cursor:pointer}
 .btn-ficha span{display:block;font-size:13px;font-weight:normal;margin-top:5px}
 .form-box{background:white;color:#111;padding:20px;margin:15px;border-radius:20px;text-align:left}
 .form-box input,.form-box select,.form-box textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
@@ -42,112 +48,80 @@ footer{padding:15px;color:#94a3b8;font-size:13px}
 <body>
 
 <header>
-<h1>JCR MARKETPLACE RIO 🔥</h1>
-<p>SUA EMPRESA NO TOPO DO RIO POR SÓ R$ 19,90/MÊS!</p>
+<h1>JCR SERVIÇOS DIGITAIS 🔥</h1>
+<p>BANCA DE OPORTUNIDADES - ACHE O PROFISSIONAL CERTO, PERTINHO DE VOCÊ!</p>
 </header>
 
-<div class="slogan">Você faz, o <b>JCR VENDE!</b><br>Anuncie por só <b>R$ 0,66 por dia</b> e apareça pra todo o seu bairro!</div>
-<div class="preco-destaque">⚡ PRIMEIROS 10 ANUNCIANTES DO RIO - R$ 19,90/MÊS</div>
+<div class="slogan">Precisa de um profissional?<br><b>Procure, veja no MAPA quem está mais perto e contrate na hora!</b><br>Pedreiro, Eletricista, Diarista, Encanador, Mecânico e muito mais!</div>
+<div class="preco-destaque">⚡ PROFISSIONAL: CADASTRE-SE E APAREÇA NO MAPA POR SÓ R$ 19,90/MÊS</div>
 
-<div class="cats">
-<div class="cat"><span>🛒</span><br><b>Varejo</b></div>
-<div class="cat"><span>🔧</span><br><b>Reparos</b></div>
-<div class="cat"><span>🏢</span><br><b>Predial</b></div>
-<div class="cat"><span>❤️</span><br><b>Saúde</b></div>
-<div class="cat"><span>💄</span><br><b>Beleza</b></div>
-<div class="cat"><span>🧴</span><br><b>Higiene</b></div>
-<div class="cat"><span>🎂</span><br><b>Boleiras</b></div>
-<div class="cat"><span>🥟</span><br><b>Salgadeiras</b></div>
-<div class="cat"><span>💇‍♀️</span><br><b>Cabeleireiras</b></div>
-<div class="cat"><span>💅</span><br><b>Manicure</b></div>
-<div class="cat"><span>🏋️</span><br><b>Academias</b></div>
-<div class="cat"><span>✨</span><br><b>Estética</b></div>
-<div class="cat"><span>📚</span><br><b>Escolinhas</b></div>
+<!-- BUSCA + MAPA -->
+<div class="busca-box">
+<h2>🔍 O QUE VOCÊ PRECISA HOJE?</h2>
+<input type="text" id="buscaTexto" placeholder="Ex: pedreiro, eletricista, diarista, bolo..." oninput="filtrar()">
+<select id="buscaCategoria" onchange="filtrar()">
+<option value="">Todas as áreas</option>
+<option>Pedreiro / Pintor</option>
+<option>Eletricista</option>
+<option>Encanador</option>
+<option>Diarista / Faxina</option>
+<option>Mecânico</option>
+<option>Boleira</option>
+<option>Salgadeira</option>
+<option>Cabeleireira</option>
+<option>Manicure</option>
+<option>Estética</option>
+<option>Academia</option>
+<option>Escolinha</option>
+<option>Outro</option>
+</select>
+<button class="btn-busca" onclick="filtrar()">🔍 PROCURAR PROFISSIONAL</button>
+<button class="btn-local" onclick="usarMinhaLocalizacao()">📍 USAR MINHA LOCALIZAÇÃO E VER O MAIS PERTO</button>
+<p style="font-size:13px;color:#64748b;margin-top:8px;text-align:center" id="statusLocal">Clique em "Usar minha localização" para ver a distância de cada profissional até você.</p>
 </div>
 
-<h2>🔥 Destaques do Seu Bairro - Rio de Janeiro</h2>
-<div class="grid">
+<div id="map"></div>
+<p class="map-legenda">🗺️ Mapa: os pins vermelhos são os profissionais cadastrados. Clique em um pin para ver o telefone e chamar no WhatsApp.</p>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600">
-<div><span class="bairro">📍 MADUREIRA - RIO</span><h3>🔧 Eletricista Carlos - 24h</h3><p>Instalação, chuveiro, tomada, disjuntor. Atendo hoje!</p><p>⭐ 4.9 | 128 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Vi seu anúncio no JCR Rio e quero orçamento!">CHAMAR NO WHATSAPP</a></div>
+<div class="cats" id="cats">
+<div class="cat" onclick="filtrarPorCat('')"><span>✨</span><br><b>Todos</b></div>
+<div class="cat" onclick="filtrarPorCat('Pedreiro')"><span>🧱</span><br><b>Pedreiro</b></div>
+<div class="cat" onclick="filtrarPorCat('Eletricista')"><span>🔧</span><br><b>Eletricista</b></div>
+<div class="cat" onclick="filtrarPorCat('Diarista')"><span>🧹</span><br><b>Diarista</b></div>
+<div class="cat" onclick="filtrarPorCat('Boleira')"><span>🎂</span><br><b>Boleira</b></div>
+<div class="cat" onclick="filtrarPorCat('Salgadeira')"><span>🥟</span><br><b>Salgadeira</b></div>
+<div class="cat" onclick="filtrarPorCat('Cabeleireira')"><span>💇‍♀️</span><br><b>Cabeleireira</b></div>
+<div class="cat" onclick="filtrarPorCat('Manicure')"><span>💅</span><br><b>Manicure</b></div>
+<div class="cat" onclick="filtrarPorCat('Mecânico')"><span>🚗</span><br><b>Mecânico</b></div>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600">
-<div><span class="bairro">📍 JACAREPAGUÁ - RIO</span><h3>💄 Salão Beleza Total</h3><p>Corte, escova, manicure, sobrancelha. Agende hoje!</p><p>⭐ 5.0 | 210 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Vi seu salão no JCR Rio!">CHAMAR NO WHATSAPP</a></div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600">
-<div><span class="bairro">📍 BANGU - RIO</span><h3>🎂 Boleira Dona Maria</h3><p>Bolos caseiros, bolo de pote, bolo de aniversário. Encomende!</p><p>⭐ 5.0 | 189 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Quero encomendar um bolo, vi no JCR Rio!">ENCOMENDAR BOLO</a></div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600">
-<div><span class="bairro">📍 CAMPO GRANDE - RIO</span><h3>🥟 Salgadeira da Ju</h3><p>Coxinha, empada, kibe, bolo salgado. Cento a partir de R$ 59,90!</p><p>⭐ 4.9 | 245 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Quero encomendar salgados, vi no JCR Rio!">ENCOMENDAR SALGADOS</a></div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600">
-<div><span class="bairro">📍 COPACABANA - RIO</span><h3>💇‍♀️ Cabeleireira Lu - Cortes & Cor</h3><p>Corte, luzes, progressiva, hidratação. Atendo com hora marcada!</p><p>⭐ 5.0 | 310 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Quero agendar cabelo, vi no JCR Rio!">AGENDAR CABELO</a></div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600">
-<div><span class="bairro">📍 MADUREIRA - RIO</span><h3>💅 Manicure & Pedicure - Ana</h3><p>Unha em gel, alongamento, pedicure, esmaltação. Atendo a domicílio!</p><p>⭐ 4.9 | 278 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Quero agendar manicure, vi no JCR Rio!">AGENDAR UNHA</a></div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600">
-<div><span class="bairro">📍 JACAREPAGUÁ - RIO</span><h3>🏋️ Academia Força Total</h3><p>Musculação, funcional, dança. Plano mensal a partir de R$ 79,90!</p><p>⭐ 4.8 | 420 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Quero conhecer a academia, vi no JCR Rio!">CONHECER ACADEMIA</a></div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600">
-<div><span class="bairro">📍 CENTRO - RIO</span><h3>✨ Estética Bella Pele</h3><p>Limpeza de pele, massagem, depilação, sobrancelha. Agende!</p><p>⭐ 5.0 | 156 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Quero agendar estética, vi no JCR Rio!">AGENDAR ESTÉTICA</a></div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600">
-<div><span class="bairro">📍 BANGU - RIO</span><h3>📚 Escolinha Pequeno Príncipe</h3><p>Pré-escola, reforço escolar, alfabetização. Vagas abertas!</p><p>⭐ 5.0 | 98 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Quero vaga na escolinha, vi no JCR Rio!">QUERO UMA VAGA</a></div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600">
-<div><span class="bairro">📍 COPACABANA - RIO</span><h3>🧴 Cosméticos da Lu</h3><p>Perfumes, cremes, maquiagem. Entrega no seu bairro!</p><p>⭐ 4.9 | 320 avaliações</p><a class="btn" href="https://wa.me/5521999011957?text=Olá! Vi seus cosméticos no JCR Rio!">CHAMAR NO WHATSAPP</a></div>
-</div>
-
-</div>
+<h2 id="tituloResultado">📍 Profissionais Perto de Você - Rio de Janeiro</h2>
+<div class="grid" id="grid"></div>
+<p id="semResultado" style="display:none;padding:20px">Nenhum profissional encontrado com essa busca. Tente outra palavra, ex: pedreiro, bolo, eletricista.</p>
 
 <div class="anunciar">
-<h2>SOU EMPREENDEDOR DO RIO! 🔥</h2>
-<p style="margin:10px 0">Boleira, Salgadeira, Cabeleireira, Manicure, Academia, Estética, Escolinha...<br><b>Apareça pra todo o seu bairro por só R$ 19,90/mês!</b></p>
+<h2>SOU PROFISSIONAL! QUERO SER ENCONTRADO! 🔥</h2>
+<p style="margin:10px 0">Pedreiro, Eletricista, Diarista, Boleira, Salgadeira, Cabeleireira...<br><b>Apareça no MAPA para quem está procurando perto de você por só R$ 19,90/mês!</b></p>
 <p>👇 <b>PASSO 1: CLIQUE PRA ABRIR SUA FICHA DE CADASTRO</b></p>
 </div>
 
-<!-- BOTÃO QUE ABRE / FECHA A FICHA -->
-<button class="btn-ficha" id="btnAbrirFicha" onclick="toggleFicha()">
-  📋 QUERO ME CADASTRAR - CLIQUE AQUI PRA ABRIR A FICHA
-  <span>Preencha antes de pagar. Depois é só clicar em PAGAR R$ 19,90!</span>
-</button>
+<button class="btn-ficha" id="btnAbrirFicha" onclick="toggleFicha()">📋 QUERO ME CADASTRAR - CLIQUE AQUI PRA ABRIR A FICHA<span>Preencha, permita a localização e depois clique em PAGAR R$ 19,90!</span></button>
 
-<!-- FICHA MINIMIZADA - COMEÇA ESCONDIDA -->
 <div id="fichaWrap" style="display:none;">
 <div class="form-box">
-<h2 style="text-align:center">📋 FICHA DE CADASTRO - JCR RIO</h2>
-<p style="text-align:center;font-size:14px;color:#555">Preencha antes de pagar. Depois é só clicar em PAGAR R$ 19,90!</p>
-
+<h2 style="text-align:center">📋 FICHA DO PROFISSIONAL - JCR</h2>
+<p style="text-align:center;font-size:14px;color:#555">Seu cadastro vira um pin no mapa para o cliente te achar!</p>
 <form id="formCadastro">
-<label>Seu Nome *</label>
-<input type="text" id="nome" placeholder="Ex: Maria Silva" required>
-
-<label>Nome do Seu Negócio *</label>
-<input type="text" id="negocio" placeholder="Ex: Bolos da Maria" required>
-
-<label>Qual sua função? *</label>
+<label>Seu Nome *</label><input type="text" id="nome" placeholder="Ex: Carlos Silva" required>
+<label>Nome do Seu Negócio *</label><input type="text" id="negocio" placeholder="Ex: Pedreiro Carlos - Madureira" required>
+<label>Qual sua profissão? *</label>
 <select id="funcao" required>
 <option value="">Escolha...</option>
+<option>Pedreiro / Pintor</option>
+<option>Eletricista</option>
+<option>Encanador</option>
+<option>Diarista / Faxina</option>
+<option>Mecânico</option>
 <option>Boleira</option>
 <option>Salgadeira</option>
 <option>Cabeleireira</option>
@@ -155,83 +129,154 @@ footer{padding:15px;color:#94a3b8;font-size:13px}
 <option>Academia</option>
 <option>Estética</option>
 <option>Escolinha / Pré-ensino</option>
-<option>Eletricista</option>
-<option>Pedreiro / Pintor</option>
 <option>Salão de Beleza</option>
 <option>Saúde</option>
 <option>Varejo / Loja</option>
 <option>Outro</option>
 </select>
-
-<label>Seu Bairro - Rio *</label>
-<input type="text" id="bairro" placeholder="Ex: Madureira, Bangu, Copacabana..." required>
-
-<label>Seu WhatsApp *</label>
-<input type="tel" id="zap" placeholder="Ex: 21999011957" required>
-
-<label>O que você vende? Descreva seu serviço *</label>
-<textarea id="servico" rows="3" placeholder="Ex: Faço bolos caseiros, bolo de pote e bolo de aniversário com entrega no bairro..." required></textarea>
-
-<label>Qual o valor do seu serviço? (opcional)</label>
-<input type="text" id="preco" placeholder="Ex: Cento de salgado R$ 59,90 / Corte R$ 40">
-
+<label>Seu Bairro - Rio *</label><input type="text" id="bairro" placeholder="Ex: Madureira, Bangu, Copacabana..." required>
+<label>Seu WhatsApp *</label><input type="tel" id="zap" placeholder="Ex: 21999011957" required>
+<label>O que você faz? Descreva seu serviço *</label><textarea id="servico" rows="3" placeholder="Ex: Faço alvenaria, reboco, pintura, assentamento de piso..." required></textarea>
+<label>Valor do seu serviço (opcional)</label><input type="text" id="preco" placeholder="Ex: Diária R$ 150 / Corte R$ 40">
+<label>Link da sua foto (opcional - cole link de foto)</label><input type="text" id="foto" placeholder="Cole link da sua foto ou deixe vazio">
+<button type="button" class="btn-local" onclick="pegarLocalProfissional()">📍 PEGAR MINHA LOCALIZAÇÃO PRO MAPA</button>
+<p id="localStatus" style="font-size:13px;color:#555;margin-top:6px">Se você permitir, seu pin vai aparecer no lugar certinho no mapa.</p>
 <button type="submit" class="btn-enviar">✅ ENVIAR FICHA E LIBERAR PAGAMENTO →</button>
 </form>
-
 <div id="depois-cadastro">
 <h3 style="color:#166534">✅ FICHA RECEBIDA, <span id="nomeExibir"></span>!</h3>
 <p style="margin:10px 0">Seu negócio: <b><span id="negocioExibir"></span></b> - <span id="funcaoExibir"></span> em <span id="bairroExibir"></span></p>
-<p><b>Agora é o PASSO 2:</b> Pague os R$ 19,90 pra ativar seu anúncio por 30 dias!</p>
-<a class="btn-pago" href="https://mpago.la/17fQtuU">💳 PAGAR R$ 19,90 E ATIVAR MEU ANÚNCIO →</a>
+<p><b>Agora é o PASSO 2:</b> Pague os R$ 19,90 pra ativar seu pin no mapa por 30 dias!</p>
+<a class="btn-pago" href="https://mpago.la/17fQtuU">💳 PAGAR R$ 19,90 E ATIVAR MEU ANÚNCIO NO MAPA →</a>
 <a class="btn" id="btnZapCadastro" href="#" target="_blank">📲 ENVIAR FICHA PELO WHATSAPP PRO ROG</a>
 <p style="font-size:12px;color:#555;margin-top:10px">Depois do pagamento, mande o comprovante no WhatsApp (21) 99901-1957 e colocamos seu anúncio pro ar em 24h!</p>
 </div>
 </div>
 </div>
 
-<div class="agentes">
-<h3>🤖 SEUS 6 AGENTES EXECUTIVOS JCR</h3>
-<p>🔍 Research • 🧠 Intelligence • 📦 Product • 📢 Marketing • 💰 Sales • 📊 Analytics<br> Trabalhando 24h pra colocar seu negócio no topo do Rio!</p>
-</div>
-
-<footer>JCR Marketplace Rio | Feito por Rog | WhatsApp: (21) 99901-1957 | Rio de Janeiro - RJ<br>SUA EMPRESA NO TOPO DO RIO POR SÓ R$ 19,90/MÊS!</footer>
+<footer>JCR Serviços Digitais | Banca de Oportunidades | Feito por Rog | WhatsApp: (21) 99901-1957 | Rio de Janeiro - RJ<br>ACHE O PROFISSIONAL CERTO, PERTINHO DE VOCÊ!</footer>
 
 <script>
-function toggleFicha(){
-  var ficha = document.getElementById('fichaWrap');
-  var btn = document.getElementById('btnAbrirFicha');
-  if(ficha.style.display === 'none'){
-    ficha.style.display = 'block';
-    btn.innerHTML = '🔼 FECHAR FICHA - CLIQUE AQUI <span>Preencha antes de pagar. Depois é só clicar em PAGAR R$ 19,90!</span>';
-    ficha.scrollIntoView({behavior:'smooth'});
-  } else {
-    ficha.style.display = 'none';
-    btn.innerHTML = '📋 QUERO ME CADASTRAR - CLIQUE AQUI PRA ABRIR A FICHA <span>Preencha antes de pagar. Depois é só clicar em PAGAR R$ 19,90!</span>';
-  }
+// BANCO DE DADOS INICIAL - TODOS OS SEGMENTOS COM LAT/LNG NO RIO
+let profissionais = [
+{nome:"Carlos",negocio:"Eletricista Carlos - 24h",funcao:"Eletricista",bairro:"MADUREIRA - RIO",zap:"5521999011957",servico:"Instalação, chuveiro, tomada, disjuntor. Atendo hoje!",preco:"Orçamento grátis",foto:"https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600",lat:-22.8722,lng:-43.3376,nota:"4.9 | 128 avaliações"},
+{nome:"Maria",negocio:"Pedreiro João - Obra Completa",funcao:"Pedreiro / Pintor",bairro:"BANGU - RIO",zap:"5521999011957",servico:"Alvenaria, reboco, piso, pintura. Orçamento sem compromisso!",preco:"Diária a combinar",foto:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600",lat:-22.8809,lng:-43.4644,nota:"5.0 | 98 avaliações"},
+{nome:"Ju",negocio:"Salgadeira da Ju",funcao:"Salgadeira",bairro:"CAMPO GRANDE - RIO",zap:"5521999011957",servico:"Coxinha, empada, kibe, bolo salgado. Cento a partir de R$ 59,90!",preco:"Cento R$ 59,90",foto:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600",lat:-22.9043,lng:-43.5569,nota:"4.9 | 245 avaliações"},
+{nome:"Dona Maria",negocio:"Boleira Dona Maria",funcao:"Boleira",bairro:"BANGU - RIO",zap:"5521999011957",servico:"Bolos caseiros, bolo de pote, bolo de aniversário. Encomende!",preco:"Bolo a partir de R$ 45",foto:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600",lat:-22.875,lng:-43.47,nota:"5.0 | 189 avaliações"},
+{nome:"Lu",negocio:"Cabeleireira Lu - Cortes & Cor",funcao:"Cabeleireira",bairro:"COPACABANA - RIO",zap:"5521999011957",servico:"Corte, luzes, progressiva, hidratação. Atendo com hora marcada!",preco:"Corte R$ 40",foto:"https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600",lat:-22.9711,lng:-43.1822,nota:"5.0 | 310 avaliações"},
+{nome:"Ana",negocio:"Diarista Ana - Faxina Completa",funcao:"Diarista / Faxina",bairro:"JACAREPAGUÁ - RIO",zap:"5521999011957",servico:"Faxina residencial e comercial, passo roupa, organizo casa.",preco:"Diária R$ 150",foto:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600",lat:-22.957,lng:-43.366,nota:"4.9 | 210 avaliações"},
+{nome:"Bella",negocio:"Estética Bella Pele",funcao:"Estética",bairro:"CENTRO - RIO",zap:"5521999011957",servico:"Limpeza de pele, massagem, depilação, sobrancelha.",preco:"Limpeza R$ 80",foto:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600",lat:-22.9035,lng:-43.177,nota:"5.0 | 156 avaliações"},
+{nome:"Força",negocio:"Academia Força Total",funcao:"Academia",bairro:"JACAREPAGUÁ - RIO",zap:"5521999011957",servico:"Musculação, funcional, dança. Plano mensal a partir de R$ 79,90!",preco:"Plano R$ 79,90",foto:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",lat:-22.95,lng:-43.37,nota:"4.8 | 420 avaliações"}
+];
+// CARREGA CADASTROS SALVOS NO CELULAR
+try{let salvos=JSON.parse(localStorage.getItem('jcr_profissionais')||'[]'); profissionais=profissionais.concat(salvos);}catch(e){}
+
+let map, markers=[];
+let clienteLat=null, clienteLng=null;
+let profLat=null, profLng=null;
+
+function calcDist(lat1,lng1,lat2,lng2){
+  let R=6371, dLat=(lat2-lat1)*Math.PI/180, dLng=(lng2-lng1)*Math.PI/180;
+  let a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return (R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))).toFixed(1);
 }
 
-document.getElementById('formCadastro').addEventListener('submit', function(e){
-e.preventDefault();
-var nome = document.getElementById('nome').value;
-var negocio = document.getElementById('negocio').value;
-var funcao = document.getElementById('funcao').value;
-var bairro = document.getElementById('bairro').value;
-var zap = document.getElementById('zap').value;
-var servico = document.getElementById('servico').value;
-var preco = document.getElementById('preco').value;
-
-document.getElementById('nomeExibir').innerText = nome;
-document.getElementById('negocioExibir').innerText = negocio;
-document.getElementById('funcaoExibir').innerText = funcao;
-document.getElementById('bairroExibir').innerText = bairro;
-document.getElementById('depois-cadastro').style.display = 'block';
-
-var msg = "Olá Rog! Quero anunciar no JCR Rio!%0A%0A*FICHA DE CADASTRO*%0A%0ANome: " + nome + "%0ANegócio: " + negocio + "%0AFunção: " + funcao + "%0ABairro: " + bairro + "%0AWhatsApp: " + zap + "%0AServiço: " + servico + "%0APreço: " + preco + "%0A%0AJá vou pagar os R$ 19,90!";
-document.getElementById('btnZapCadastro').href = "https://wa.me/5521999011957?text=" + msg;
-
-document.getElementById('depois-cadastro').scrollIntoView({behavior:'smooth'});
+function initMap(){
+  map=L.map('map').setView([-22.9068,-43.1729],11);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+  desenharPins(profissionais);
+}
+function desenharPins(lista){
+  markers.forEach(m=>map.removeLayer(m)); markers=[];
+  lista.forEach(p=>{
+    let distTxt = (clienteLat && p.lat) ? `<br><b>📍 ${calcDist(clienteLat,clienteLng,p.lat,p.lng)} km de você</b>` : '';
+    let mk=L.marker([p.lat,p.lng]).addTo(map).bindPopup(`<b>${p.negocio}</b><br>${p.funcao} - ${p.bairro}<br>${p.servico}<br>${distTxt}<br><a href="https://wa.me/${p.zap}?text=Olá! Vi você no mapa do JCR e quero contratar!" target="_blank">📲 CHAMAR NO WHATSAPP</a>`);
+    markers.push(mk);
+  });
+}
+function render(lista){
+  let grid=document.getElementById('grid');
+  grid.innerHTML='';
+  document.getElementById('semResultado').style.display = lista.length===0 ? 'block':'none';
+  // ordena por distância se tiver localização do cliente
+  if(clienteLat){ lista=[...lista].sort((a,b)=>calcDist(clienteLat,clienteLng,a.lat,a.lng)-calcDist(clienteLat,clienteLng,b.lat,b.lng)); }
+  lista.forEach(p=>{
+    let dist = clienteLat ? `<span class="distancia">📍 ${calcDist(clienteLat,clienteLng,p.lat,p.lng)} km de você</span>` : '';
+    grid.innerHTML+=`<div class="card"><img src="${p.foto}"><div><span class="bairro">📍 ${p.bairro}</span>${dist}<h3 style="margin-top:8px">${p.negocio}</h3><p>${p.servico}</p><p>⭐ ${p.nota} ${p.preco? '| 💰 '+p.preco:''}</p><a class="btn" href="https://wa.me/${p.zap}?text=Olá! Vi seu anúncio no JCR e quero contratar!">CHAMAR NO WHATSAPP</a></div></div>`;
+  });
+  desenharPins(lista);
+}
+function filtrar(){
+  let texto=document.getElementById('buscaTexto').value.toLowerCase();
+  let cat=document.getElementById('buscaCategoria').value;
+  let filtrados=profissionais.filter(p=>{
+    let okTexto = !texto || (p.negocio.toLowerCase().includes(texto) || p.funcao.toLowerCase().includes(texto) || p.servico.toLowerCase().includes(texto) || p.bairro.toLowerCase().includes(texto));
+    let okCat = !cat || p.funcao===cat;
+    return okTexto && okCat;
+  });
+  document.getElementById('tituloResultado').innerText = `🔍 ${filtrados.length} profissional(is) encontrado(s)`;
+  render(filtrados);
+}
+function filtrarPorCat(cat){
+  document.getElementById('buscaCategoria').value = cat.includes('Pedreiro')?'Pedreiro / Pintor':cat;
+  document.getElementById('buscaTexto').value = cat===''? '' : cat;
+  // se for Todos, limpa
+  if(cat===''){document.getElementById('buscaCategoria').value='';document.getElementById('buscaTexto').value='';}
+  filtrar();
+  document.querySelectorAll('.cat').forEach(c=>c.classList.remove('ativo'));
+  event.currentTarget.classList.add('ativo');
+}
+function usarMinhaLocalizacao(){
+  if(!navigator.geolocation){alert('Seu celular não deixa pegar localização.');return;}
+  document.getElementById('statusLocal').innerText='Buscando sua localização... permita no celular.';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    clienteLat=pos.coords.latitude; clienteLng=pos.coords.longitude;
+    map.setView([clienteLat,clienteLng],13);
+    L.marker([clienteLat,clienteLng]).addTo(map).bindPopup('<b>📍 VOCÊ ESTÁ AQUI</b>').openPopup();
+    document.getElementById('statusLocal').innerText='✅ Localização encontrada! Agora os profissionais estão ordenados do MAIS PERTO para o MAIS LONGE de você!';
+    filtrar();
+  },()=>{alert('Não consegui pegar sua localização. Verifique se o GPS está ligado e permita no navegador.');});
+}
+function pegarLocalProfissional(){
+  if(!navigator.geolocation){alert('Ative o GPS');return;}
+  navigator.geolocation.getCurrentPosition(pos=>{
+    profLat=pos.coords.latitude; profLng=pos.coords.longitude;
+    document.getElementById('localStatus').innerText='✅ Localização pegada! Seu pin vai aparecer certinho no mapa.';
+  });
+}
+function toggleFicha(){
+  var ficha=document.getElementById('fichaWrap');
+  var btn=document.getElementById('btnAbrirFicha');
+  if(ficha.style.display==='none'){ficha.style.display='block';btn.innerHTML='🔼 FECHAR FICHA - CLIQUE AQUI <span>Preencha antes de pagar.</span>';ficha.scrollIntoView({behavior:'smooth'});}
+  else{ficha.style.display='none';btn.innerHTML='📋 QUERO ME CADASTRAR - CLIQUE AQUI PRA ABRIR A FICHA <span>Preencha antes de pagar. Depois é só clicar em PAGAR R$ 19,90!</span>';}
+}
+document.getElementById('formCadastro').addEventListener('submit',function(e){
+  e.preventDefault();
+  var nome=document.getElementById('nome').value;
+  var negocio=document.getElementById('negocio').value;
+  var funcao=document.getElementById('funcao').value;
+  var bairro=document.getElementById('bairro').value;
+  var zap=document.getElementById('zap').value;
+  var servico=document.getElementById('servico').value;
+  var preco=document.getElementById('preco').value;
+  var foto=document.getElementById('foto').value || 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600';
+  // se não pegou GPS, usa centro do bairro aproximado - Madureira como padrão do Rio, com pequeno deslocamento aleatório pra não ficar um pin em cima do outro
+  let lat = profLat || (-22.9 + (Math.random()*0.08-0.04));
+  let lng = profLng || (-43.35 + (Math.random()*0.08-0.04));
+  let novo={nome,negocio,funcao,bairro:bairro.toUpperCase()+' - RIO',zap:'55'+zap.replace(/\D/g,''),servico,preco,foto,lat,lng,nota:'Novo no JCR'};
+  profissionais.push(novo);
+  try{let salvos=JSON.parse(localStorage.getItem('jcr_profissionais')||'[]'); salvos.push(novo); localStorage.setItem('jcr_profissionais',JSON.stringify(salvos));}catch(e){}
+  document.getElementById('nomeExibir').innerText=nome;
+  document.getElementById('negocioExibir').innerText=negocio;
+  document.getElementById('funcaoExibir').innerText=funcao;
+  document.getElementById('bairroExibir').innerText=bairro;
+  document.getElementById('depois-cadastro').style.display='block';
+  var msg="Olá Rog! Quero anunciar no JCR!%0A%0A*FICHA*%0A%0ANome: "+nome+"%0ANegócio: "+negocio+"%0AFunção: "+funcao+"%0ABairro: "+bairro+"%0AWhatsApp: "+zap+"%0AServiço: "+servico+"%0APreço: "+preco;
+  document.getElementById('btnZapCadastro').href="https://wa.me/5521999011957?text="+msg;
+  document.getElementById('depois-cadastro').scrollIntoView({behavior:'smooth'});
+  render(profissionais);
 });
+initMap(); render(profissionais);
 </script>
-
 </body>
 </html>
